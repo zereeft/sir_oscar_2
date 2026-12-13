@@ -1,0 +1,36 @@
+# Konfigurasi sensitif 
+.env
+config/koneksi.php
+*.local.php
+
+# File upload / gambar user 
+assets/img/*
+!assets/img/.gitkeep
+
+# File sistem 
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Log & cache
+*.log
+*.cache
+.cache/
+tmp/
+
+# Dependency
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+
+# Backup database
+*.sql.gz
+*.bak
+backup_*
