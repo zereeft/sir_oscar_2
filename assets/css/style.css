@@ -1,0 +1,38 @@
+/* Custom Global */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+/* Card Menu di Pelanggan */
+.card-menu {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.card-menu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.card-img-menu {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Login Background */
+.login-bg {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    min-height: 100vh;
+}
+
+/* Tabel */
+.table-hover tbody tr:hover {
+    background-color: #fff3cd;
+}

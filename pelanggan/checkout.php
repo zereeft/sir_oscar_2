@@ -35,20 +35,43 @@ if (isset($_POST['checkout'])) {
 require '../includes/header.php';
 require '../includes/navbar.php';
 ?>
-<h3>Checkout</h3>
-<table border="1" cellpadding="5">
-    <tr><th>Menu</th><th>Harga</th><th>Qty</th><th>Subtotal</th></tr>
-    <?php foreach($menus as $m): $q=$keranjang[$m['id_menu']]; ?>
-    <tr>
-        <td><?= htmlspecialchars($m['nama_menu']) ?></td>
-        <td>Rp <?= number_format($m['harga'],0,',','.') ?></td>
-        <td><?= $q ?></td>
-        <td>Rp <?= number_format($m['harga']*$q,0,',','.') ?></td>
-    </tr>
-    <?php endforeach; ?>
-    <tr><th colspan="3">Total</th><th>Rp <?= number_format($total,0,',','.') ?></th></tr>
-</table>
-<form method="POST" class="my-2">
-    <button type="submit" name="checkout">Konfirmasi Pesanan</button>
-</form>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-warning text-dark fw-bold py-3">
+                    <h5 class="mb-0"><i class="bi bi-cart-check"></i> Konfirmasi Pesanan</h5>
+                </div>
+                <div class="card-body p-4">
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-light">
+                            <tr><th>Menu</th><th>Harga</th><th>Qty</th><th>Subtotal</th></tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach($menus as $m): $q=$keranjang[$m['id_menu']]; ?>
+                            <tr>
+                                <td class="fw-semibold"><?= htmlspecialchars($m['nama_menu']) ?></td>
+                                <td>Rp <?= number_format($m['harga'],0,',','.') ?></td>
+                                <td><?= $q ?></td>
+                                <td>Rp <?= number_format($m['harga']*$q,0,',','.') ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-dark">
+                                <th colspan="3" class="text-end fs-5">Total Pembayaran:</th>
+                                <th class="fs-5 text-warning">Rp <?= number_format($total,0,',','.') ?></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <form method="POST" class="mt-4">
+                        <button type="submit" name="checkout" class="btn btn-success btn-lg w-100 fw-bold">
+                            <i class="bi bi-check-circle"></i> Konfirmasi & Pesan Sekarang
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <?php require '../includes/footer.php'; ?>

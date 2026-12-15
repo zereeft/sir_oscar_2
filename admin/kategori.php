@@ -27,27 +27,49 @@ $data = $pdo->query("SELECT * FROM kategori ORDER BY id_kategori DESC")->fetchAl
 require '../includes/header.php';
 require '../includes/navbar.php';
 ?>
-<h3>Kelola Kategori</h3>
-<a href="dashboard.php">&larr; Dashboard</a>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Kelola Kategori</h3>
+        <a href="dashboard.php" class="btn btn-outline-secondary btn-sm">&larr; Kembali</a>
+    </div>
 
-<form method="POST" class="my-2">
-    <?php if($edit): ?><input type="hidden" name="id" value="<?= $edit['id_kategori'] ?>"><?php endif; ?>
-    <input type="text" name="nama_kategori" placeholder="Nama kategori" value="<?= $edit ? htmlspecialchars($edit['nama_kategori']) : '' ?>" required>
-    <button type="submit" name="<?= $edit ? 'edit' : 'tambah' ?>"><?= $edit ? 'Update' : 'Tambah' ?></button>
-    <?php if($edit): ?><a href="kategori.php">Batal</a><?php endif; ?>
-</form>
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="POST" class="row g-3 align-items-center">
+                <?php if($edit): ?><input type="hidden" name="id" value="<?= $edit['id_kategori'] ?>"><?php endif; ?>
+                <div class="col-md-8">
+                    <input type="text" name="nama_kategori" class="form-control form-control-lg" placeholder="Nama Kategori Baru" value="<?= $edit ? htmlspecialchars($edit['nama_kategori']) : '' ?>" required>
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" name="<?= $edit ? 'edit' : 'tambah' ?>" class="btn btn-warning btn-lg w-100 fw-bold">
+                        <?= $edit ? 'Update' : 'Tambah' ?>
+                    </button>
+                    <?php if($edit): ?><a href="kategori.php" class="btn btn-secondary btn-lg">Batal</a><?php endif; ?>
+                </div>
+            </form>
+        </div>
+    </div>
 
-<table border="1" cellpadding="5">
-    <tr><th>No</th><th>Nama Kategori</th><th>Aksi</th></tr>
-    <?php foreach($data as $i => $k): ?>
-    <tr>
-        <td><?= $i+1 ?></td>
-        <td><?= htmlspecialchars($k['nama_kategori']) ?></td>
-        <td>
-            <a href="?edit=<?= $k['id_kategori'] ?>">Edit</a> |
-            <a href="?hapus=<?= $k['id_kategori'] ?>" onclick="return confirm('Hapus?')">Hapus</a>
-        </td>
-    </tr>
-    <?php endforeach; ?>
-</table>
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr><th>No</th><th>Nama Kategori</th><th class="text-center">Aksi</th></tr>
+                </thead>
+                <tbody>
+                    <?php foreach($data as $i => $k): ?>
+                    <tr>
+                        <td><?= $i+1 ?></td>
+                        <td class="fw-semibold"><?= htmlspecialchars($k['nama_kategori']) ?></td>
+                        <td class="text-center">
+                            <a href="?edit=<?= $k['id_kategori'] ?>" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="?hapus=<?= $k['id_kategori'] ?>" class="btn btn-danger btn-sm btn-hapus">Hapus</a>
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 <?php require '../includes/footer.php'; ?>

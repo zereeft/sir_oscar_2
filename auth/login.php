@@ -22,19 +22,37 @@ if (isset($_POST['login'])) {
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sir Oscar II</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body class="p-4">
-<h3>Login Sir Oscar II</h3>
-<?php if(!empty($error)) echo "<p style='color:red'>$error</p>"; ?>
-<form method="POST">
-    <p>Email: <input type="email" name="email" required></p>
-    <p>Password: <input type="password" name="password" required></p>
-    <button type="submit" name="login">Login</button>
-</form>
-<p><small>Admin: admin@sir.com | Pelanggan: budi@sir.com (pass: rahasia)</small></p>
+<body class="login-bg d-flex align-items-center" style="height: 100vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <h3 class="text-center fw-bold mb-4">Login Sir Oscar</h3>
+                        <?php if(!empty($error)) echo "<div class='alert alert-danger py-2 text-center'>$error</div>"; ?>
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Email address</label>
+                                <input type="email" name="email" class="form-control form-control-lg" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-muted">Password</label>
+                                <input type="password" name="password" class="form-control form-control-lg" required>
+                            </div>
+                            <button type="submit" name="login" class="btn btn-warning btn-lg w-100 fw-bold">Login</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
