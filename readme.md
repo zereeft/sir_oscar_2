@@ -5,7 +5,7 @@ Aplikasi web pemesanan makanan berbasis **PHP Native + MySQL + Bootstrap 5** yan
 ## Deskripsi
 **Sir Oscar II** adalah sistem informasi pemesanan makanan yang memudahkan pelanggan melihat menu, memesan, dan memantau status pesanan, serta membantu admin mengelola kategori, menu, dan transaksi.
 
-## 👥 Pembagian Tugas
+## Pembagian Tugas
 | Hari | Pelaksana | Fokus |
 |------|-----------|-------|
 | Hari 1 | Irsyad Ansyari Hakim | Back-End, Database, Auth, CRUD, Transaksi |
@@ -130,7 +130,7 @@ Database: `sir_oscar_ii` (5 tabel)
 | `detail_pesanan` | Detail item per pesanan |
 
 
-## 🧪 Cara Penggunaan Singkat
+## Cara Penggunaan Singkat
 1. Login sebagai **Admin** → tambah kategori → tambah menu (upload gambar).
 2. Logout → login sebagai **Pelanggan** → pilih menu → tambah ke keranjang → checkout.
 3. Login kembali sebagai **Admin** → ubah status pesanan.
